@@ -8,7 +8,7 @@
 
 ## Perché
 
-Se chiedi a Claude di essere breve lo fa, per un po'. Poi la conversazione cresce, l'istruzione si allontana e tornano i paragrafi lunghi.
+Se vuoi risposte sempre dense, senza riempitivi ma con i dettagli tecnici, devi chiederlo di nuovo in ogni nuova conversazione.
 
 Questa mod non si affida alla memoria del modello: le regole stanno nel system prompt e il livello attivo viene ripetuto accanto a ogni tuo messaggio.
 
@@ -82,9 +82,39 @@ La copia inclusa deriva da [caveman](https://github.com/JuliusBrussee/caveman) d
 ## Requisiti e limiti
 
 - Claude Code 2.1.323 o successivo. Provata sulla 2.1.358, su Windows; mai su macOS o Linux.
-- Accorcia le risposte, ma quanti token faccia risparmiare non è stato misurato. Anche le regole e la riga col livello occupano un po' di contesto.
+- Accorcia le risposte di circa un terzo ([vedi le prove](#prove)), ma le regole aggiungono circa 1.500 token al contesto.
 - Con `subagents=on` i subagent usano il livello scelto all'avvio della sessione.
 - Se lo spegni a metà, le regole restano nel system prompt di quella conversazione: è la riga accanto ai messaggi a dire che non valgono più.
+
+## Prove
+
+**Quattro domande tecniche**, fatte due volte ciascuna in una sessione nuova, con Sonnet:
+
+| | Lunghezza media della risposta | Rispetto al normale |
+|---|---|---|
+| Claude normale | 976 token | |
+| `full` | 659 | **−32%** |
+| `ultra` | 565 | **−42%** |
+| Senza mod, con «rispondi in breve» nella domanda | 502 | −49% |
+
+I punti chiave cercati c'erano in tutte le risposte con la mod.
+
+**Otto domande di fila, nella stessa conversazione:**
+
+| | Totale |
+|---|---|
+| Claude normale | 6.206 token |
+| `full` | circa 4.300 (**−31%**), ancora corto all'ultima domanda |
+| Senza mod, con «da ora in poi rispondi sempre in breve» detto una volta all'inizio | 1.400-2.300 (circa −70%), anche lui ancora corto all'ultima domanda |
+
+Quindi, se vuoi solo una risposta corta, **chiederla funziona altrettanto bene e accorcia di più**. La differenza è cosa viene tolto. Nelle risposte messe a confronto, chiedere di essere brevi ha tolto contenuto: comandi, esempi, trappole. Le risposte con la mod li avevano ancora. In più vale da sola in ogni nuova conversazione.
+
+**Non provati:** il livello `lite`, i subagent e conversazioni più lunghe di 8 domande.
+
+I 30 test automatici della mod passano tutti.
+
+> [!NOTE]
+> Le prove sono piccole apposta, per non sprecare token: un indizio, non una dimostrazione. La conversazione di otto domande è stata fatta una volta con Claude normale e due per ciascuna delle altre. Domande in italiano, fatte il 29 dicembre 2026 con Claude Code 2.1.358 su Windows.
 
 ## Cosa c'è dentro
 

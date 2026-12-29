@@ -8,7 +8,7 @@
 
 ## Why
 
-Ask Claude to be brief and it will be, for a while. Then the conversation grows, the instruction gets further away, and the long paragraphs come back.
+If you want every answer dense, without filler but with the technical details still in, you have to ask again in every new conversation.
 
 This mod doesn't rely on the model's memory: the rules sit in the system prompt, and the active level is repeated next to every message you write.
 
@@ -85,9 +85,39 @@ The bundled copy derives from [caveman](https://github.com/JuliusBrussee/caveman
 ## Requirements and limits
 
 - Claude Code 2.1.323 or later. Tried on 2.1.358, on Windows; never on macOS or Linux.
-- It shortens the answers, but how many tokens it saves has not been measured. The rules and the level line take up some context too.
+- It shortens the answers by about a third ([see the tests](#tests)), but the rules add about 1,500 tokens to the context.
 - With `subagents=on`, subagents use the level chosen when the session started.
 - If you turn it off halfway through, the rules stay in that conversation's system prompt: it is the line next to your messages that says they no longer apply.
+
+## Tests
+
+**Four technical questions**, each asked twice in a new session, with Sonnet:
+
+| | Average length of the answer | Compared with normal |
+|---|---|---|
+| Normal Claude | 976 tokens | |
+| `full` | 659 | **−32%** |
+| `ultra` | 565 | **−42%** |
+| No mod, "answer briefly" added to the question | 502 | −49% |
+
+The key points looked for were in all the answers with the mod.
+
+**Eight questions in a row, in the same conversation:**
+
+| | Total |
+|---|---|
+| Normal Claude | 6,206 tokens |
+| `full` | about 4,300 (**−31%**), still short at the last question |
+| No mod, "from now on always answer briefly" said once at the start | 1,400–2,300 (about −70%), also still short at the last question |
+
+So if all you want is a short answer, **asking for it works just as well, and shortens more**. The difference is what gets cut. In the answers we compared, asking to be brief dropped content: commands, examples, pitfalls. The answers with the mod still had them. It also applies by itself in every new conversation.
+
+**Not tested:** the `lite` level, subagents, and conversations longer than 8 questions.
+
+The mod's 30 automated tests all pass.
+
+> [!NOTE]
+> These tests are small on purpose, so as not to burn tokens: a hint, not proof. The eight-question conversation was run once with normal Claude and twice for each of the other two. Questions in Italian, run on 29 December 2026 with Claude Code 2.1.358 on Windows.
 
 ## What's inside
 
