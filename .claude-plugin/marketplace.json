@@ -1,0 +1,14 @@
+{
+  "name": "terse-enforcer",
+  "description": "A mod for Claude Code: a terse answering style that stays on in long conversations.",
+  "owner": {
+    "name": "MarcoLavoro"
+  },
+  "plugins": [
+    {
+      "name": "terse-enforcer",
+      "source": "./",
+      "description": "Terse answers, always on: rules in the system prompt and the active level repeated next to every message."
+    }
+  ]
+}

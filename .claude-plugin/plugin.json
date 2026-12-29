@@ -1,0 +1,29 @@
+{
+  "name": "terse-enforcer",
+  "version": "0.3.0",
+  "description": "Stile di risposta compresso sempre attivo: regole nel system prompt e livello ricordato accanto a ogni messaggio, senza drift.",
+  "author": {
+    "name": "MarcoLavoro"
+  },
+  "keywords": ["terse", "style", "tokens", "system-prompt", "concise"],
+  "engines": {
+    "claude-code": ">=2.1.323"
+  },
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "level": {
+      "type": "string",
+      "title": "Livello terse",
+      "description": "off = mod spenta; lite / full / ultra = intensità della compressione.",
+      "options": ["off", "lite", "full", "ultra"],
+      "default": "full"
+    },
+    "subagents": {
+      "type": "string",
+      "title": "Terse nei subagent",
+      "description": "on = anche i subagent rispondono in stile terse (al livello scelto); off = i subagent scrivono in forma normale.",
+      "options": ["on", "off"],
+      "default": "on"
+    }
+  }
+}
